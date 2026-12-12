@@ -1,0 +1,302 @@
+[
+  {
+    "id": "orange",
+    "name": "小橘",
+    "fur": 1
+  },
+  {
+    "id": "british",
+    "name": "英国短毛猫",
+    "fur": 1.39
+  },
+  {
+    "id": "american",
+    "name": "美国短毛猫",
+    "fur": 1
+  },
+  {
+    "id": "ragdoll",
+    "name": "布偶猫",
+    "fur": 1.95
+  },
+  {
+    "id": "siamese",
+    "name": "暹罗猫",
+    "fur": 0.55
+  },
+  {
+    "id": "maine",
+    "name": "缅因猫",
+    "fur": 2.45
+  },
+  {
+    "id": "persian",
+    "name": "波斯猫",
+    "fur": 2.45
+  },
+  {
+    "id": "exotic",
+    "name": "异国短毛猫",
+    "fur": 1.39
+  },
+  {
+    "id": "fold",
+    "name": "苏格兰折耳猫",
+    "fur": 1.39
+  },
+  {
+    "id": "devon",
+    "name": "德文卷毛猫",
+    "fur": 1.77
+  },
+  {
+    "id": "bengal",
+    "name": "孟加拉猫",
+    "fur": 0.55
+  },
+  {
+    "id": "munchkin",
+    "name": "曼基康猫",
+    "fur": 1
+  },
+  {
+    "id": "norwegian",
+    "name": "挪威森林猫",
+    "fur": 2.45
+  },
+  {
+    "id": "siberian",
+    "name": "西伯利亚猫",
+    "fur": 2.45
+  },
+  {
+    "id": "chinchilla",
+    "name": "金吉拉猫",
+    "fur": 1.95
+  },
+  {
+    "id": "birman",
+    "name": "伯曼猫",
+    "fur": 1.95
+  },
+  {
+    "id": "ragamuffin",
+    "name": "褴褛猫",
+    "fur": 2.45
+  },
+  {
+    "id": "somali",
+    "name": "索马里猫",
+    "fur": 1.95
+  },
+  {
+    "id": "angora",
+    "name": "土耳其安哥拉猫",
+    "fur": 1.95
+  },
+  {
+    "id": "van",
+    "name": "土耳其梵猫",
+    "fur": 1.95
+  },
+  {
+    "id": "balinese",
+    "name": "巴厘猫",
+    "fur": 1.95
+  },
+  {
+    "id": "himalayan",
+    "name": "喜马拉雅猫",
+    "fur": 2.45
+  },
+  {
+    "id": "british-long",
+    "name": "英国长毛猫",
+    "fur": 2.45
+  },
+  {
+    "id": "curl",
+    "name": "美国卷耳猫",
+    "fur": 1.95
+  },
+  {
+    "id": "russian",
+    "name": "俄罗斯蓝猫",
+    "fur": 0.55
+  },
+  {
+    "id": "abyssinian",
+    "name": "阿比西尼亚猫",
+    "fur": 0.55
+  },
+  {
+    "id": "bombay",
+    "name": "孟买猫",
+    "fur": 0.55
+  },
+  {
+    "id": "burmese",
+    "name": "缅甸猫",
+    "fur": 1
+  },
+  {
+    "id": "tonkinese",
+    "name": "东奇尼猫",
+    "fur": 0.55
+  },
+  {
+    "id": "korat",
+    "name": "呵叻猫",
+    "fur": 1
+  },
+  {
+    "id": "mau",
+    "name": "埃及猫",
+    "fur": 0.55
+  },
+  {
+    "id": "ocicat",
+    "name": "奥西猫",
+    "fur": 1
+  },
+  {
+    "id": "chartreux",
+    "name": "沙特尔猫",
+    "fur": 1.39
+  },
+  {
+    "id": "singapura",
+    "name": "新加坡猫",
+    "fur": 0.55
+  },
+  {
+    "id": "burmilla",
+    "name": "波米拉猫",
+    "fur": 1
+  },
+  {
+    "id": "havana",
+    "name": "哈瓦那棕猫",
+    "fur": 0.55
+  },
+  {
+    "id": "sphynx",
+    "name": "斯芬克斯猫",
+    "fur": 0
+  },
+  {
+    "id": "cornish",
+    "name": "柯尼斯卷毛猫",
+    "fur": 1.77
+  },
+  {
+    "id": "selkirk",
+    "name": "塞尔凯克卷毛猫",
+    "fur": 1.77
+  },
+  {
+    "id": "oriental",
+    "name": "东方短毛猫",
+    "fur": 0.55
+  },
+  {
+    "id": "japanese",
+    "name": "日本短尾猫",
+    "fur": 1
+  },
+  {
+    "id": "manx",
+    "name": "马恩猫",
+    "fur": 1
+  },
+  {
+    "id": "american-bob",
+    "name": "美国短尾猫",
+    "fur": 1
+  },
+  {
+    "id": "wirehair",
+    "name": "美国硬毛猫",
+    "fur": 1.26
+  },
+  {
+    "id": "laperm",
+    "name": "拉波姆猫",
+    "fur": 1.77
+  },
+  {
+    "id": "lykoi",
+    "name": "狼猫",
+    "fur": 1.26
+  },
+  {
+    "id": "toyger",
+    "name": "玩具虎猫",
+    "fur": 1
+  },
+  {
+    "id": "snowshoe",
+    "name": "雪鞋猫",
+    "fur": 1
+  },
+  {
+    "id": "lihua",
+    "name": "狸花猫",
+    "fur": 1
+  },
+  {
+    "id": "ginger",
+    "name": "橘白猫",
+    "fur": 1
+  },
+  {
+    "id": "tuxedo",
+    "name": "奶牛猫",
+    "fur": 1
+  },
+  {
+    "id": "calico",
+    "name": "三花猫",
+    "fur": 1
+  },
+  {
+    "id": "tortie",
+    "name": "玳瑁猫",
+    "fur": 1
+  },
+  {
+    "id": "white",
+    "name": "临清狮子猫",
+    "fur": 2.45
+  },
+  {
+    "id": "black",
+    "name": "玄猫",
+    "fur": 1
+  },
+  {
+    "id": "golden",
+    "name": "英短金渐层",
+    "fur": 1.39
+  },
+  {
+    "id": "silver",
+    "name": "英短银渐层",
+    "fur": 1.39
+  },
+  {
+    "id": "bluewhite",
+    "name": "英短蓝白",
+    "fur": 1.39
+  },
+  {
+    "id": "flame",
+    "name": "红重点布偶",
+    "fur": 1.95
+  },
+  {
+    "id": "dilute",
+    "name": "淡三花猫",
+    "fur": 1
+  }
+]

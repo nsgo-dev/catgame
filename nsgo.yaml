@@ -1,0 +1,9 @@
+name: 小橘岛
+id: dev.nsgo.catgame
+version: 0.12.0
+
+icon:
+  png: icon.png
+
+dev:
+  target: native
