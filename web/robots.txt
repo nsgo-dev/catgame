@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://catgame.nsgo.games/sitemap.xml

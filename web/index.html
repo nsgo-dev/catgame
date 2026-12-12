@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>小橘岛 · 星火之旅｜3D 猫咪冒险游戏</title>
+<meta name="description" content="在《小橘岛 · 星火之旅》里，挑一只喜欢的猫咪，穿过枫糖森林，去海边钓鱼、潜水，帮伙伴找回失物，再回小院布置自己的家。支持电脑和手机横屏游玩。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://catgame.nsgo.games/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="小橘岛">
+<meta property="og:url" content="https://catgame.nsgo.games/">
+<meta property="og:title" content="小橘岛 · 星火之旅">
+<meta property="og:description" content="在《小橘岛 · 星火之旅》里，挑一只喜欢的猫咪，穿过枫糖森林，去海边钓鱼、潜水，帮伙伴找回失物，再回小院布置自己的家。支持电脑和手机横屏游玩。">
+<meta property="og:image" content="https://catgame.nsgo.games/island-share.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="小橘岛 · 星火之旅，系着红围巾的橘猫跃向海边的风车村">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="小橘岛 · 星火之旅">
+<meta name="twitter:description" content="在《小橘岛 · 星火之旅》里，挑一只喜欢的猫咪，穿过枫糖森林，去海边钓鱼、潜水，帮伙伴找回失物，再回小院布置自己的家。支持电脑和手机横屏游玩。">
+<meta name="twitter:image" content="https://catgame.nsgo.games/island-share.jpg">
+<meta name="twitter:image:alt" content="小橘岛 · 星火之旅，系着红围巾的橘猫跃向海边的风车村">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "小橘岛 · 星火之旅",
+  "url": "https://catgame.nsgo.games/",
+  "image": "https://catgame.nsgo.games/island-share.jpg",
+  "description": "在《小橘岛 · 星火之旅》里，挑一只喜欢的猫咪，穿过枫糖森林，去海边钓鱼、潜水，帮伙伴找回失物，再回小院布置自己的家。支持电脑和手机横屏游玩。",
+  "inLanguage": "zh-CN",
+  "genre": ["冒险", "模拟养成"],
+  "applicationCategory": "GameApplication",
+  "gamePlatform": "Web",
+  "playMode": "https://schema.org/SinglePlayer",
+  "isAccessibleForFree": true
+}
+</script>
+<meta name="application-name" content="小橘岛">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="小橘岛">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#35baf0">
+<style>
+/* Reserve drags for the game throughout startup and play, including viewport edges. */
+html, body { overscroll-behavior: none; touch-action: none !important; }
+</style>
+<link rel="icon" href="{{icon.png}}">
+<link rel="apple-touch-icon" href="{{apple-touch-icon.png}}">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" as="image" href="island-tall.webp" media="(max-aspect-ratio: 1/1)" fetchpriority="high">
+<link rel="preload" as="image" href="island.webp" media="(aspect-ratio > 1/1)" fetchpriority="high">
+<link rel="preload" as="image" href="title.webp" fetchpriority="high">
+<!-- Let the loader fetch the WASM sidecar once in WebKit. https://github.com/nsgo-dev/nsgo/issues/4263 -->
+<link rel="modulepreload" href="{{mount.js}}">
+<link rel="modulepreload" href="{{nsgo.js}}">
+<link rel="stylesheet" href="{{page.css}}">
+<link rel="stylesheet" href="launch.css?v=3">
+<script defer src="{{wasm_exec.js}}"></script>
+</head>
+<body>
+<div class="nsgo-launch">
+  <picture class="island">
+    <source media="(max-aspect-ratio: 1/1)" srcset="island-tall.webp">
+    <img src="island.webp" alt="" fetchpriority="high">
+  </picture>
+  <h1 style="display:contents"><img class="title" src="title.webp" alt="小橘岛 · 星火之旅" fetchpriority="high"></h1>
+  <noscript><p>小橘岛是一款 3D 猫咪冒险游戏。请开启 JavaScript 后进入小岛。</p></noscript>
+  <div class="glints" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="loading">
+    <progress class="nsgo-load-progress" aria-label="正在下载游戏"></progress>
+    <div class="track" aria-hidden="true">
+      <div class="fill">
+        <svg class="paw" viewBox="0 0 40 38" fill="currentColor" stroke="#fff7dd" stroke-width="3.4">
+          <ellipse cx="6" cy="17" rx="4.6" ry="6" transform="rotate(-25 6 17)"/>
+          <ellipse cx="14.5" cy="8" rx="4.8" ry="6.3" transform="rotate(-10 14.5 8)"/>
+          <ellipse cx="25.5" cy="8" rx="4.8" ry="6.3" transform="rotate(10 25.5 8)"/>
+          <ellipse cx="34" cy="17" rx="4.6" ry="6" transform="rotate(25 34 17)"/>
+          <path d="M20 16C14 16 13 21 9 25C3 32 9 38 16 35Q20 33 24 35C31 38 37 32 31 25C27 21 26 16 20 16Z"/>
+        </svg>
+      </div>
+    </div>
+    <div class="caption"><span role="status">正在准备出发</span><span aria-hidden="true"></span></div>
+  </div>
+</div>
+<a class="repo-link" href="https://github.com/nsgo-dev/catgame" target="_blank" rel="noopener noreferrer"
+   title="GitHub · nsgo-dev/catgame" aria-label="在新标签页打开 GitHub 仓库 nsgo-dev/catgame">
+  <img src="github.svg" width="22" height="22" alt="">
+  <span>nsgo-dev/catgame</span>
+</a>
+<script>
+// NSGo owns the byte counts and removes the whole launch screen on the first frame.
+{
+  const loading = document.querySelector(".nsgo-launch .loading");
+  const progress = loading.querySelector("progress");
+  const [label, percent] = loading.querySelectorAll(".caption span");
+  const observer = new MutationObserver(() => {
+    const fraction = progress.position;
+    if (fraction < 0) return;
+    loading.style.setProperty("--progress", fraction * 100 + "%");
+    const message = fraction === 1 ? "正在进入小岛" : "正在加载小岛";
+    if (label.textContent !== message) label.textContent = message;
+    const value = Math.floor(fraction * 100) + "%";
+    if (percent.textContent !== value) percent.textContent = value;
+  });
+  observer.observe(progress, { attributes: true, attributeFilter: ["value", "max"] });
+}
+</script>
+<script type="module">
+const mount = "{{mount.js}}";
+async function enableOffline(workers) {
+  if (!workers) return;
+  // Allow the first request for the large module to pass through the cache. Never block online play on registration.
+  const controlled = new Promise(resolve => {
+    if (workers.controller) resolve();
+    else workers.addEventListener("controllerchange", resolve, { once: true });
+  });
+  const registration = workers.register("./sw.js", { updateViaCache: "none" });
+  if (!workers.controller) {
+    await Promise.race([registration.then(() => controlled), new Promise(resolve => setTimeout(resolve, 3000))]);
+  } else {
+    registration.catch(error => console.warn("未更新离线服务", error));
+  }
+  const launch = document.querySelector(".nsgo-launch");
+  const files = [...document.querySelectorAll("link[href]:not([rel=canonical]), script[src], .repo-link img")]
+    .map(el => el.href || el.src);
+  const started = new MutationObserver(() => {
+    if (launch.isConnected) return;
+    started.disconnect();
+    if (document.querySelector("canvas")) workers.controller?.postMessage({ type: "game-ready", mount, files });
+  });
+  started.observe(document.body, { childList: true });
+}
+try {
+  await enableOffline(navigator.serviceWorker);
+} catch (error) {
+  console.warn("离线模式不可用", error);
+}
+await import("./" + mount);
+</script>
+</body>
+</html>
