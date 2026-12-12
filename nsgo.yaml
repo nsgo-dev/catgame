@@ -3,7 +3,7 @@ id: dev.nsgo.catgame
 version: 0.12.0
 
 icon:
-  png: icon.png
+  png: assets/icon.png
 
 dev:
   target: native

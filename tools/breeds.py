@@ -1,4 +1,4 @@
-"""Build the selectable cast with python3 tools/breeds.py, then run go test -tags catart -count=1 -run '^TestBakeCatArt$' ."""
+"""Build the selectable cast with python3 tools/breeds.py, then run go test -tags catart -count=1 -run '^TestBakeCatArt$' ./internal/island"""
 from math import pi, sin, cos
 from pathlib import Path
 import json
@@ -222,7 +222,7 @@ def build(cat):
     whiskers(-.09, .805, 2.12, 1.25, width, pale, shape=="flat")
 
 def export():
-    target=Path("models/cats")
+    target=Path("assets/models/cats")
     target.mkdir(parents=True,exist_ok=True)
     manifest=[]
     for line in looks:
@@ -237,7 +237,7 @@ def export():
         path.write_text(json.dumps(dict(version=4,name=slug,layers=[dict(name="world",objects=parts)])))
         subprocess.run([kiln,"export","-o",str(target/f"{slug}.glb"),str(path)],check=True,timeout=30)
         parts.clear()
-    Path("models/cats.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n")
+    Path("assets/models/cats.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n")
 
 if __name__=="__main__":
     export()
