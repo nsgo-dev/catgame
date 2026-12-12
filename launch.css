@@ -167,12 +167,9 @@
   }
 }
 
-@media (pointer: coarse) and (max-aspect-ratio: 19/10) {
-  /* Align with the panel shortcuts, above the thumbstick. */
-  .repo-link {
-    top: auto;
-    bottom: calc(env(safe-area-inset-bottom) + 160px);
-  }
+@media (orientation: landscape) and (any-pointer: coarse) {
+  /* The landscape HUD uses both corners. Keep the link on the launch and rotation screens. */
+  body:not(:has(.nsgo-launch)) .repo-link { display: none; }
 }
 
 .nsgo-launch ~ .repo-link {
