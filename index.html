@@ -3,7 +3,47 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>小橘岛 · 星火之旅</title>
+<title>小橘岛 · 星火之旅｜3D 猫咪冒险游戏</title>
+<meta name="description" content="在《小橘岛 · 星火之旅》里，挑一只喜欢的猫咪，穿过枫糖森林，去海边钓鱼、潜水，帮伙伴找回失物，再回小院布置自己的家。支持电脑和手机横屏游玩。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://catgame.nsgo.games/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="小橘岛">
+<meta property="og:url" content="https://catgame.nsgo.games/">
+<meta property="og:title" content="小橘岛 · 星火之旅">
+<meta property="og:description" content="在《小橘岛 · 星火之旅》里，挑一只喜欢的猫咪，穿过枫糖森林，去海边钓鱼、潜水，帮伙伴找回失物，再回小院布置自己的家。支持电脑和手机横屏游玩。">
+<meta property="og:image" content="https://catgame.nsgo.games/island-share.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="小橘岛 · 星火之旅，系着红围巾的橘猫跃向海边的风车村">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="小橘岛 · 星火之旅">
+<meta name="twitter:description" content="在《小橘岛 · 星火之旅》里，挑一只喜欢的猫咪，穿过枫糖森林，去海边钓鱼、潜水，帮伙伴找回失物，再回小院布置自己的家。支持电脑和手机横屏游玩。">
+<meta name="twitter:image" content="https://catgame.nsgo.games/island-share.jpg">
+<meta name="twitter:image:alt" content="小橘岛 · 星火之旅，系着红围巾的橘猫跃向海边的风车村">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "小橘岛 · 星火之旅",
+  "url": "https://catgame.nsgo.games/",
+  "image": "https://catgame.nsgo.games/island-share.jpg",
+  "description": "在《小橘岛 · 星火之旅》里，挑一只喜欢的猫咪，穿过枫糖森林，去海边钓鱼、潜水，帮伙伴找回失物，再回小院布置自己的家。支持电脑和手机横屏游玩。",
+  "inLanguage": "zh-CN",
+  "genre": ["冒险", "模拟养成"],
+  "applicationCategory": "GameApplication",
+  "gamePlatform": "Web",
+  "playMode": "https://schema.org/SinglePlayer",
+  "isAccessibleForFree": true
+}
+</script>
+<meta name="application-name" content="小橘岛">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="小橘岛">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#35baf0">
 <style>
 /* Reserve drags for the game throughout startup and play, including viewport edges. */
@@ -28,7 +68,8 @@ html, body { overscroll-behavior: none; touch-action: none !important; }
     <source media="(max-aspect-ratio: 1/1)" srcset="island-tall.webp">
     <img src="island.webp" alt="" fetchpriority="high">
   </picture>
-  <img class="title" src="title.webp" alt="小橘岛 · 星火之旅" fetchpriority="high">
+  <h1 style="display:contents"><img class="title" src="title.webp" alt="小橘岛 · 星火之旅" fetchpriority="high"></h1>
+  <noscript><p>小橘岛是一款 3D 猫咪冒险游戏。请开启 JavaScript 后进入小岛。</p></noscript>
   <div class="glints" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
   <div class="loading">
     <progress class="nsgo-load-progress" aria-label="正在下载游戏"></progress>
@@ -69,6 +110,37 @@ html, body { overscroll-behavior: none; touch-action: none !important; }
   observer.observe(progress, { attributes: true, attributeFilter: ["value", "max"] });
 }
 </script>
-<script type="module" src="mount.d8e81d6595.js"></script>
+<script type="module">
+const mount = "mount.d8e81d6595.js";
+async function enableOffline(workers) {
+  if (!workers) return;
+  // Allow the first request for the large module to pass through the cache. Never block online play on registration.
+  const controlled = new Promise(resolve => {
+    if (workers.controller) resolve();
+    else workers.addEventListener("controllerchange", resolve, { once: true });
+  });
+  const registration = workers.register("./sw.js", { updateViaCache: "none" });
+  if (!workers.controller) {
+    await Promise.race([registration.then(() => controlled), new Promise(resolve => setTimeout(resolve, 3000))]);
+  } else {
+    registration.catch(error => console.warn("未更新离线服务", error));
+  }
+  const launch = document.querySelector(".nsgo-launch");
+  const files = [...document.querySelectorAll("link[href]:not([rel=canonical]), script[src], .repo-link img")]
+    .map(el => el.href || el.src);
+  const started = new MutationObserver(() => {
+    if (launch.isConnected) return;
+    started.disconnect();
+    if (document.querySelector("canvas")) workers.controller?.postMessage({ type: "game-ready", mount, files });
+  });
+  started.observe(document.body, { childList: true });
+}
+try {
+  await enableOffline(navigator.serviceWorker);
+} catch (error) {
+  console.warn("离线模式不可用", error);
+}
+await import("./" + mount);
+</script>
 </body>
 </html>
