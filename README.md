@@ -8,18 +8,23 @@
 
 <p align="center">
   <strong><a href="https://catgame.nsgo.games/">Play in your browser</a></strong> ·
+  <a href="https://catgame.nsgo.games/trailer.mp4">Watch trailer</a> ·
   <a href="#run-locally">Run locally</a> ·
   <a href="#contributing">Contribute</a> ·
   <a href="LICENSE">Apache 2.0</a>
 </p>
 
 <p align="center">
+  <a href="https://catgame.nsgo.games/trailer.mp4"><img src=".github/trailer.webp" width="864" alt="Watch the 30-second Little Orange Island gameplay trailer with music and sound effects"></a>
+</p>
+
+Pick one of 60 cat looks, follow the trail to the windmill, and meet the island’s residents. Help a neighbor find a lost item, dive off the coast, or spend a rainy afternoon decorating your courtyard. The island changes with the weather and the time of day.
+
+<p align="center">
   <img src="https://files.sugi.moe/q2mere78.png" width="32%" alt="An orange cat outside a cottage on the path to the windmill">
   <img src="https://files.sugi.moe/24qsmajd.png" width="32%" alt="The cat exploring a sunny clearing">
   <img src="https://files.sugi.moe/8jacayxl.png" width="32%" alt="A glowing lighthouse at dusk">
 </p>
-
-Pick one of 60 cat looks, follow the trail to the windmill, and meet the island’s residents. Help a neighbor find a lost item, dive off the coast, or spend a rainy afternoon decorating your courtyard. The island changes with the weather and the time of day.
 
 The game is in **Simplified Chinese**. On a phone, turn to landscape, move with the left stick, and drag on the right to look around. Progress stays on your device. After the first online session finishes caching, you can reopen the game offline while the browser keeps those files.
 
