@@ -256,7 +256,7 @@ func render(s score) error {
 		return err
 	}
 	fmt.Printf("%s %.1fs\n", s.name, float64(frames)/hz)
-	return os.WriteFile("music/"+s.name+".wav", wav, 0644)
+	return os.WriteFile("assets/music/"+s.name+".wav", wav, 0644)
 }
 func main() {
 	for _, s := range scores {

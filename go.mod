@@ -1,4 +1,4 @@
-module catgame
+module github.com/nsgo-dev/catgame
 
 go 1.27.5
 

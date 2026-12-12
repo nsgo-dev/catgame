@@ -10,7 +10,8 @@ from pathlib import Path
 
 work = Path(".nsgo/bake")
 work.mkdir(parents=True, exist_ok=True)
-art = Path("art")
+assets = Path("assets")
+art = assets / "art"
 art.mkdir(exist_ok=True)
 kiln = os.environ.get("KILN", "kiln")
 parts = []
@@ -66,7 +67,7 @@ def taper(pos, size, color, tip=.05, rot=(0, 0, 0)):
 
 def bake(name, size, span, center, angle=0, elevation=24, spp=16):
     if "models" in sys.argv:
-        target = Path("models")
+        target = assets / "models"
         target.mkdir(exist_ok=True)
         path = work / f"{name}.scene.yaml"
         path.write_text(json.dumps(dict(version=4, name=name, layers=[dict(name="world", objects=parts)])))
@@ -265,7 +266,7 @@ def head(style, heading, step, icon, coat, stripe, bob):
     if icon:
         oval((0,.66,-2.8),(4.6,4.6,.18),"ffca62",(-.36,0,0))
         bake("icon",1024,5.26,1.74,0,21,24)
-        (art/"icon.png").replace("icon.png")
+        (art/"icon.png").replace(assets / "icon.png")
         return
     if live:
         bake(f"kitten{style}", 0, 0, 0)
