@@ -129,3 +129,53 @@
   .glints i { animation: none; }
   .fill { transition: none; }
 }
+
+/* Keep the link outside the game canvas and the disposable launch screen. */
+.repo-link {
+  position: fixed;
+  z-index: 2147483647;
+  left: calc(env(safe-area-inset-left) + 14px);
+  bottom: calc(env(safe-area-inset-bottom) + 14px);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px;
+  border-radius: 24px;
+  border: 1px solid #ffe4a8cc;
+  background: #172137d9;
+  box-shadow: 0 2px 6px #19203a40;
+  color: #fff8e5;
+  font: 650 14px/1.2 system-ui, sans-serif;
+  text-decoration: none;
+  touch-action: manipulation;
+}
+
+.repo-link span { display: none; }
+.repo-link:focus-visible { outline: 3px solid #ffcf54; outline-offset: 2px; }
+.repo-link:is(:hover, :focus-visible) { background: #183050; }
+.nsgo-launch ~ .repo-link span,
+.repo-link:focus-visible span { display: inline; padding-right: 6px; }
+
+@media (hover: hover) {
+  .repo-link:hover span { display: inline; padding-right: 6px; }
+}
+
+@media (pointer: coarse) {
+  .repo-link {
+    top: calc(env(safe-area-inset-top) + 12px);
+    bottom: auto;
+  }
+}
+
+@media (pointer: coarse) and (max-aspect-ratio: 19/10) {
+  /* Align with the panel shortcuts, above the thumbstick. */
+  .repo-link {
+    top: auto;
+    bottom: calc(env(safe-area-inset-bottom) + 160px);
+  }
+}
+
+.nsgo-launch ~ .repo-link {
+  top: calc(env(safe-area-inset-top) + 12px);
+  bottom: auto;
+}
