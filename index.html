@@ -1,24 +1,65 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>小橘岛</title>
+<title>小橘岛 · 星火之旅</title>
+<meta name="theme-color" content="#35baf0">
 <link rel="icon" href="icon.6d89c71282.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.e4b7c62229.png">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" as="image" href="island-tall.webp" media="(max-aspect-ratio: 1/1)" fetchpriority="high">
+<link rel="preload" as="image" href="island.webp" media="(aspect-ratio > 1/1)" fetchpriority="high">
+<link rel="preload" as="image" href="title.webp" fetchpriority="high">
 <link rel="preload" href="app.d028103723.wasm.gzip" as="fetch" crossorigin>
 <link rel="modulepreload" href="mount.4e00106986.js">
 <link rel="modulepreload" href="nsgo.8aeb4bb823.js">
 <link rel="stylesheet" href="page.a9dfe41e16.css">
-<script src="wasm_exec.0c949f4996.js"></script>
+<link rel="stylesheet" href="launch.css">
+<script defer src="wasm_exec.0c949f4996.js"></script>
 </head>
 <body>
 <div class="nsgo-launch">
-<img class="nsgo-launch-icon" src="icon.6d89c71282.png" alt="">
-<div class="nsgo-launch-name">小橘岛</div>
-<progress class="nsgo-load-progress" aria-label="Loading application"></progress>
+  <picture class="island">
+    <source media="(max-aspect-ratio: 1/1)" srcset="island-tall.webp">
+    <img src="island.webp" alt="" fetchpriority="high">
+  </picture>
+  <img class="title" src="title.webp" alt="小橘岛 · 星火之旅" fetchpriority="high">
+  <div class="glints" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="loading">
+    <progress class="nsgo-load-progress" aria-label="正在下载游戏"></progress>
+    <div class="track" aria-hidden="true">
+      <div class="fill">
+        <svg class="paw" viewBox="0 0 40 38" fill="currentColor" stroke="#fff7dd" stroke-width="3.4">
+          <ellipse cx="6" cy="17" rx="4.6" ry="6" transform="rotate(-25 6 17)"/>
+          <ellipse cx="14.5" cy="8" rx="4.8" ry="6.3" transform="rotate(-10 14.5 8)"/>
+          <ellipse cx="25.5" cy="8" rx="4.8" ry="6.3" transform="rotate(10 25.5 8)"/>
+          <ellipse cx="34" cy="17" rx="4.6" ry="6" transform="rotate(25 34 17)"/>
+          <path d="M20 16C14 16 13 21 9 25C3 32 9 38 16 35Q20 33 24 35C31 38 37 32 31 25C27 21 26 16 20 16Z"/>
+        </svg>
+      </div>
+    </div>
+    <div class="caption"><span role="status">正在准备出发</span><span aria-hidden="true"></span></div>
+  </div>
 </div>
+<script>
+// NSGo owns the byte counts and removes the whole launch screen on the first frame.
+{
+  const loading = document.querySelector(".nsgo-launch .loading");
+  const progress = loading.querySelector("progress");
+  const [label, percent] = loading.querySelectorAll(".caption span");
+  const observer = new MutationObserver(() => {
+    const fraction = progress.position;
+    if (fraction < 0) return;
+    loading.style.setProperty("--progress", fraction * 100 + "%");
+    const message = fraction === 1 ? "正在进入小岛" : "正在加载小岛";
+    if (label.textContent !== message) label.textContent = message;
+    const value = Math.floor(fraction * 100) + "%";
+    if (percent.textContent !== value) percent.textContent = value;
+  });
+  observer.observe(progress, { attributes: true, attributeFilter: ["value", "max"] });
+}
+</script>
 <script type="module" src="mount.4e00106986.js"></script>
 </body>
 </html>
