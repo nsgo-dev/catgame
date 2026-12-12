@@ -5,6 +5,7 @@
   "lang": "en",
   "start_url": ".",
   "display": "standalone",
+  "orientation": "landscape",
   "icons": [
     {
       "src": "icon-192.5ed0375ec5.png",
