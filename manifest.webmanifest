@@ -1,0 +1,20 @@
+{
+  "id": "dev.nsgo.catgame",
+  "name": "小橘岛",
+  "short_name": "小橘岛",
+  "lang": "en",
+  "start_url": ".",
+  "display": "standalone",
+  "icons": [
+    {
+      "src": "icon-192.5ed0375ec5.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.9aaf56258c.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
