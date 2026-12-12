@@ -15,8 +15,8 @@ html, body { overscroll-behavior: none; touch-action: none !important; }
 <link rel="preload" as="image" href="island-tall.webp" media="(max-aspect-ratio: 1/1)" fetchpriority="high">
 <link rel="preload" as="image" href="island.webp" media="(aspect-ratio > 1/1)" fetchpriority="high">
 <link rel="preload" as="image" href="title.webp" fetchpriority="high">
-<link rel="preload" href="app.7d87d9a39e.wasm.gzip" as="fetch" crossorigin>
-<link rel="modulepreload" href="mount.d9d743b79e.js">
+<!-- Let the loader fetch the WASM sidecar once in WebKit. https://github.com/nsgo-dev/nsgo/issues/4263 -->
+<link rel="modulepreload" href="mount.80c087b559.js">
 <link rel="modulepreload" href="nsgo.8aeb4bb823.js">
 <link rel="stylesheet" href="page.a9dfe41e16.css">
 <link rel="stylesheet" href="launch.css?v=2">
@@ -69,6 +69,6 @@ html, body { overscroll-behavior: none; touch-action: none !important; }
   observer.observe(progress, { attributes: true, attributeFilter: ["value", "max"] });
 }
 </script>
-<script type="module" src="mount.d9d743b79e.js"></script>
+<script type="module" src="mount.80c087b559.js"></script>
 </body>
 </html>
