@@ -4,13 +4,18 @@
 
 <h1 align="center">Little Orange Island</h1>
 
+<p align="center">
+  <strong>English</strong> |
+  <a href="docs/readme/README.zh-CN.md">简体中文</a>
+</p>
+
 <p align="center">A 3D cat adventure built in Go with NSGo and Kiln.</p>
 
 <p align="center">
   <strong><a href="https://catgame.nsgo.games/">Play in your browser</a></strong> ·
   <a href="https://catgame.nsgo.games/trailer.mp4">Watch trailer</a> ·
   <a href="#run-locally">Run locally</a> ·
-  <a href="#contributing">Contribute</a> ·
+  <a href="#development">Develop</a> ·
   <a href="LICENSE">Apache 2.0</a>
 </p>
 
@@ -60,21 +65,11 @@ python3 -m http.server 8000 --bind 127.0.0.1 --protocol HTTP/1.1 --directory dis
 
 Open `http://127.0.0.1:8000/`. The source lives on `main`. GitHub Pages publishes the contents of `gh-pages` at [catgame.nsgo.games](https://catgame.nsgo.games/).
 
-## Project map
+## Development
 
-| Path | What lives here |
-| --- | --- |
-| [main.go](main.go) · [nsgo.yaml](nsgo.yaml) | Native window, application identity and build settings |
-| [internal/island](internal/island) | [Game loop and saves](internal/island/app.go), [world state](internal/island/world.go), [renderer](internal/island/renderer.go), [touch input](internal/island/touch.go) and tests |
-| [assets](assets) | Embedded GLB models, 2D fallback sprites, shaders and music |
-| [tools](tools) | Kiln scene generators, score synthesis and Web packaging |
-| [web](web) | Launch screen, PWA manifest, sharing metadata and service worker |
+Read [ARCHITECTURE.md](ARCHITECTURE.md) for the code map and [AGENTS.md](AGENTS.md) for working rules. For a bug report, [open an issue](https://github.com/nsgo-dev/catgame/issues/new) with your platform, steps to reproduce and what happened.
 
-## Contributing
-
-For a bug report, [open an issue](https://github.com/nsgo-dev/catgame/issues/new) with your platform, steps to reproduce and what happened. For a gameplay change, add a regression test next to the affected code. Include before and after captures for visual changes.
-
-Run the same checks as [CI](.github/workflows/ci.yml) before opening a pull request against `main`.
+Run the same checks as [CI](.github/workflows/ci.yml) before opening a pull request against `main`:
 
 ```sh
 gofmt -l .
