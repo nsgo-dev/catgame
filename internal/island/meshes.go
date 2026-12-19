@@ -11,8 +11,8 @@ import (
 
 	"github.com/nsgo-dev/catgame/assets"
 
-	"github.com/nsgo-dev/game/pkg/gltf"
-	m "github.com/nsgo-dev/game/pkg/math3d"
+	"github.com/nsgo-dev/nsgo-game/pkg/gltf"
+	m "github.com/nsgo-dev/nsgo-game/pkg/math3d"
 )
 
 type vec = m.Vec3

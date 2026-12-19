@@ -5,7 +5,7 @@ import (
 	"math/rand/v2"
 	"sync"
 
-	m "github.com/nsgo-dev/game/pkg/math3d"
+	m "github.com/nsgo-dev/nsgo-game/pkg/math3d"
 )
 
 func addGrass(out map[string]*mesh, r *rand.Rand) {

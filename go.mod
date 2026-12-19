@@ -3,8 +3,8 @@ module github.com/nsgo-dev/catgame
 go 1.27.5
 
 require (
-	github.com/nsgo-dev/game v0.5.4
-	github.com/nsgo-dev/nsgo v0.6.1-nightly.20261211.0.20261211233801-988e48e53cb9
+	github.com/nsgo-dev/nsgo v0.7.0
+	github.com/nsgo-dev/nsgo-game v0.7.0
 )
 
 require (
@@ -18,10 +18,10 @@ require (
 	github.com/makiuchi-d/gozxing v0.1.1 // indirect
 	github.com/udhos/gwob v1.1.0 // indirect
 	go.yaml.in/yaml/v3 v3.0.6 // indirect
-	golang.org/x/image v0.48.0 // indirect
+	golang.org/x/image v0.49.0 // indirect
 	golang.org/x/net v0.64.0 // indirect
 	golang.org/x/sys v0.51.0 // indirect
-	golang.org/x/term v0.48.0 // indirect
-	golang.org/x/text v0.44.0 // indirect
+	golang.org/x/term v0.49.0 // indirect
+	golang.org/x/text v0.45.0 // indirect
 	golang.org/x/xerrors v0.0.0-20240903120638-7835f813f4da // indirect
 )
