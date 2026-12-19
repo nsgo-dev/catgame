@@ -1,7 +1,7 @@
 package island
 
 import (
-	m "github.com/nsgo-dev/game/pkg/math3d"
+	m "github.com/nsgo-dev/nsgo-game/pkg/math3d"
 	"github.com/nsgo-dev/nsgo/core"
 	"math"
 	"strconv"

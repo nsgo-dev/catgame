@@ -3,7 +3,7 @@ package island
 import (
 	"math"
 
-	m "github.com/nsgo-dev/game/pkg/math3d"
+	m "github.com/nsgo-dev/nsgo-game/pkg/math3d"
 )
 
 // Each paw target is reach, lift and wrist angle. Body channels are pitch, back arch, head counter-rotation and tail angle.

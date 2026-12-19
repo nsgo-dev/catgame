@@ -3,8 +3,8 @@ module github.com/nsgo-dev/catgame
 go 1.27.5
 
 require (
-	github.com/nsgo-dev/game v0.6.0
 	github.com/nsgo-dev/nsgo v0.7.0
+	github.com/nsgo-dev/nsgo-game v0.7.0
 )
 
 require (

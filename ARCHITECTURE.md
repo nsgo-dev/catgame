@@ -12,7 +12,7 @@ Little Orange Island is a single NSGo application. One `core.Canvas` draws the H
 | [tools](tools) | Kiln scene generators (Python), music synthesis (`go generate`) and Web packaging |
 | [web](web) | Launch page, PWA manifest, sharing metadata and offline service worker copied into the Pages build |
 
-Shared engine pieces (game loop, glTF loading, math, saves, sound, letterboxing) come from the `github.com/nsgo-dev/game` packages; keep game-specific logic here and generic helpers there.
+Shared engine pieces (game loop, glTF loading, math, saves, sound, letterboxing) come from the `github.com/nsgo-dev/nsgo-game` packages; keep game-specific logic here and generic helpers there.
 
 ## Boundaries
 

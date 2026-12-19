@@ -3,7 +3,7 @@ package island
 import (
 	"math"
 
-	m "github.com/nsgo-dev/game/pkg/math3d"
+	m "github.com/nsgo-dev/nsgo-game/pkg/math3d"
 )
 
 const (
