@@ -117,8 +117,9 @@ func play(cx *core.Scope, g *game) core.Node {
 	_ = core.KeysDown(cx)
 	cx.OnKey("shift+space", func() { g.key("space") })
 	shiftDown := false
+	var keys heldKeys
 	held := func(a, b string) float64 {
-		if core.KeyHeld(cx, a) || core.KeyHeld(cx, b) {
+		if keys.held(cx, a) || keys.held(cx, b) {
 			return 1
 		}
 		return 0
@@ -144,6 +145,7 @@ func play(cx *core.Scope, g *game) core.Node {
 	loop := gameloop.Loop{
 		Rate: 60,
 		Update: func(time.Duration) {
+			keys.watch(cx)
 			if rotate() || touch.more {
 				return
 			}
@@ -156,14 +158,14 @@ func play(cx *core.Scope, g *game) core.Node {
 			}
 			shiftDown = shift
 			if g.wheel {
-				if core.KeyHeld(cx, "t") {
+				if keys.held(cx, "t") {
 					g.heldWheel = true
 				} else if g.heldWheel {
 					press("enter")
 				}
 			}
 			if g.stalking {
-				if core.KeyHeld(cx, "r") || touch.held("r") {
+				if keys.held(cx, "r") || touch.held("r") {
 					g.holding = true
 				} else if g.holding || g.chargeTicks > 0 {
 					g.releaseHunt()
@@ -173,7 +175,7 @@ func play(cx *core.Scope, g *game) core.Node {
 				return
 			}
 			before := g.progress
-			if a := g.play; a != nil && a.mode == crab && a.stage == 3 && a.reload == 0 && a.at.distance(a.target) <= 48 && (core.KeyHeld(cx, "e") || touch.held("e")) {
+			if a := g.play; a != nil && a.mode == crab && a.stage == 3 && a.reload == 0 && a.at.distance(a.target) <= 48 && (keys.held(cx, "e") || touch.held("e")) {
 				press("e")
 				if a.finished {
 					return
@@ -353,10 +355,11 @@ func play(cx *core.Scope, g *game) core.Node {
 				pointer = e.Position
 			}
 		},
-		OnWheel: func(e core.WheelEvent) {
+		OnWheel: func(e core.WheelEvent) bool {
 			if !g.paused() && g.play == nil {
 				g.zoom(float64(e.Delta.Y))
 			}
+			return true
 		},
 	}
 	dragArea := core.View{
